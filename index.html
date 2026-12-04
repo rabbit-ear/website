@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<title>Rabbit Ear origami</title>
+<meta charset="utf-8" />
+<meta name="description" content="Rabbit Ear, origami software library and tools">
+<meta name="robots" content="index, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/icon.svg" />
+
+<!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap"> -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,500..1000;1,6..12,500..1000&display=swap" rel="stylesheet">
+<style>
+
+/* Eric Meyer’s Reset CSS 2.0 */
+html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code, del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var, b, u, i, center, dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary, time, mark, audio, video
+{ margin: 0; padding: 0; border: 0; font-size: 100%; font: inherit; vertical-align: baseline; }
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section { display: block; }
+body { line-height: 1; }
+ol, ul { list-style: none; }
+blockquote, q { quotes: none; }
+blockquote:before, blockquote:after, q:before, q:after { content: ''; content: none; }
+table { border-collapse: collapse; border-spacing: 0; }
+/* Eric Meyer’s Reset CSS 2.0 */
+
+html { box-sizing: border-box; }
+*, *:before, *:after { box-sizing: inherit; }
+
+body {
+	margin: 0;
+	color: linen;
+	font-size: 1.75rem;
+  background-color: #158;
+  height: 100vh;
+}
+
+body {
+  font-family: "Nunito Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 1000;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100,
+    "YTLC" 500;
+}
+
+h1, h2, h3, p {
+  -webkit-text-stroke: 8px #158;
+  paint-order: stroke fill;
+}
+
+h1 {
+	font-size: 3.5rem;
+	color: #fb4;
+}
+h2 {
+	font-size: 2.5rem;
+  font-weight: 500;
+}
+pre {
+	background-color: #272822;
+	color: #f8f8f2;
+	font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	/* text-shadow: 0 1px rgba(0, 0, 0, 0.3); */
+	text-align: left;
+	line-height: 1.5;
+	white-space: pre-wrap;
+	white-space: -moz-pre-wrap;
+	white-space: -pre-wrap;
+	white-space: -o-pre-wrap;
+	word-wrap: break-word;
+}
+pre.code {
+	display: inline-block;
+  margin: 0.5rem auto;
+  padding: 0.5rem;
+	border-radius: 5px;
+	border: 4px solid black;
+	cursor: pointer;
+}
+pre.code:hover {
+	border: 4px solid white;
+}
+
+a { color: linen; text-decoration: none; }
+a:visited { color: linen; text-decoration:none; }
+a:hover { color: #fb4; text-decoration:none; }
+a:active { color: linen; text-decoration:none; }
+a { width: fit-content; }
+
+body {
+	overflow: hidden;
+	position: relative;
+}
+section {
+	margin: 0;
+	padding: 1rem;
+	height: 100vh;
+	overflow: hidden;
+	position: relative;
+}
+
+.header {
+  text-align: right;
+}
+
+section * {
+	position: relative;
+	z-index: 2;
+}
+body svg {
+	position: absolute;
+	z-index: 1;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+}
+
+.gap {
+  gap: 1.0rem;
+}
+.big-gap {
+  gap: 3.0rem;
+}
+
+.container {
+	padding: 1rem;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  z-index: 4;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+  align-items: center;
+}
+
+.grid-container {
+  display: inline-flex;
+}
+
+.app-icon {
+  height: 8rem;
+  width: 8rem;
+}
+
+.bird-cp {
+	top: -15vmax;
+	left: -15vmax;
+	width: 60vmax;
+	height: 60vmax;
+  overflow: visible;
+}
+.simple-fold {
+	bottom: -15vmax;
+	right: -5vmax;
+	width: 40vmax;
+	height: 40vmax;
+  overflow: visible;
+}
+
+@media (min-width: 576px) {
+  body { font-size: 2rem; }
+  h1 { font-size: 4rem; }
+  h2 { font-size: 3rem; }
+  pre.code {
+    margin: 0.5rem auto;
+    padding: 0.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  body { font-size: 2.25rem; }
+  h1 { font-size: 4.5rem; }
+  h2 { font-size: 3.5rem; }
+  pre.code {
+    margin: 0.6rem auto;
+    padding: 0.6rem;
+  }
+}
+
+@media (min-width: 992px) {
+  body { font-size: 2.5rem; }
+  h1 { font-size: 5rem; }
+  h2 { font-size: 4rem; }
+  h2 { margin: 0; }
+  pre.code {
+    margin: 0.7rem auto;
+    padding: 0.7rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  body { font-size: 2.75rem; }
+  h1 { font-size: 5rem; }
+  h2 { font-size: 4rem; }
+  h2 { margin: 0; }
+  pre.code {
+    margin: 0.8rem auto;
+    padding: 0.8rem;
+  }
+}
+</style>
+
+<body>
+
+  <section class="header">
+    <h1>RABBIT EAR</h1>
+    <h2>origami</h2>
+  </section>
+
+  <div class="container">
+    <div class="column big-gap grid-container">
+      <div class="row gap">
+        <div class="column">
+          <img class="app-icon" src="fold-viewer.webp" />
+        </div>
+        <div class="column">
+          <h3>FOLD viewer</h3>
+          <p><a href="/fold/">&#x2514 online FOLD viewer</a></p>
+          <!-- <p><a href="/fold/download/"><s>&#x2514 download app</s></a> soon</p> -->
+          <p>&#x2514 <s>download app</s> soon</p>
+        </div>
+      </div>
+
+      <div class="row gap">
+        <div class="column">
+          <pre class="code app-icon"><code>&gt;_</code></pre>
+        </div>
+        <div class="column">
+          <h3>software library</h3>
+          <p><a href="https://www.npmjs.com/package/rabbit-ear">&#x2514 npm package</a></p>
+          <p><a href="https://www.github.com/rabbit-ear/rabbit-ear">&#x2514 source</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+<script src="./rabbit-ear.js?v=0.9.42"></script>
+
+<script type="text/javascript">
+
+const cp_style_1 = {
+	boundaries: { fill: "none" },
+	edges: {
+		mountain: { stroke: "black" },
+		valley: { stroke: "black", "stroke-dasharray": "0.0075 0.01", },
+    flat: { stroke: "black", "stroke-width": "0.0015", },
+	},
+};
+
+const cp_style_2 = {
+	edges: {
+		valley: { stroke: "#158", "stroke-dasharray": "0.025 0.04" },
+	},
+};
+
+fetch("./kraft-bird-cp.fold")
+  .then(res => res.json())
+  .then(kraft_bird => {
+    ear.svg(document.body, (svg) => {
+      svg.size(1,1).padding(0.25);
+      svg.setAttribute("class", "bird-cp");
+      svg.origami(kraft_bird, cp_style_1)
+        .strokeLinecap("round")
+        .strokeWidth(0.005)
+        .translate(0.5, 0.5)
+        .rotate(-60)
+        .translate(-0.5,-0.5);
+    });
+  });
+
+ear.svg(document.body, (svg) => {
+	svg.size(1,1).padding(0.25);
+	svg.setAttribute("class", "simple-fold");
+	const cp = ear.graph.square();
+  cp.edges_vertices.push([1, 3]);
+  cp.edges_assignment.push("V");
+	const drawing = svg.origami(cp, cp_style_2)
+		.strokeLinecap("round")
+		.strokeWidth(0.02)
+		.translate(0.5, 0.5)
+		.rotate(-10)
+		.translate(-0.5,-0.5);
+	drawing.arrow(0.9, 0.9, 0.1, 0.1)
+		.head({ width: 0.075, height: 0.1 })
+		.bend(-0.3)
+		.stroke("black");
+});
+</script>
+
